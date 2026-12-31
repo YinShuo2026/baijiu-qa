@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>白酒年报问答 · 2025</title>
+<style>*{box-sizing:border-box}body{background:#f4f3ee;color:#172f3d;font:15px/1.65 "Microsoft YaHei",sans-serif;margin:0}main{width:min(1080px,93%);margin:auto;padding:25px 0}header,form,.tags,.title{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}header{padding-bottom:15px;border-bottom:2px solid #18384c}header b{font:700 17px Georgia;color:#a34227}h1{font-size:34px;margin:22px 0 5px;letter-spacing:-1px}p{margin:3px 0 14px;color:#51616a}button,input,select{padding:12px;font:inherit;cursor:pointer;border:1px solid #cbd1ce;border-radius:5px;background:white;color:inherit}input{min-width:120px;flex:1;cursor:text}form button{background:#153e50;color:white;padding:12px 28px}.tags{justify-content:start;margin:9px 0 18px}.tags button,select{font-size:13px;padding:6px 10px}button:hover{border-color:#b94d2f}article{padding:21px;background:#163f50;border-radius:7px;color:white}article small{color:#e4c69d}#answer{font-size:clamp(18px,2.1vw,24px);font-weight:bold;margin-top:5px;line-height:1.55}.title{margin-top:20px}h2{font-size:19px;margin:0 0 9px}small{font-size:12px;letter-spacing:.04em}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;background:white;font:14px/1.8 Arial,"Microsoft YaHei"}td,th{padding:10px 12px;border-bottom:1px solid #e3e5e2}th{background:#e0e9e8;font-size:13px}td:first-child,th:first-child{text-align:left}a{color:#15616b}td small{display:block;color:#677580}details{margin:18px 0;padding:15px;background:white;border:1px solid #dfe4e1}summary{cursor:pointer}details button{display:block;text-align:left;border:0;padding:6px;width:100%}details button:hover{background:#eef4f3}#extra{white-space:pre-wrap;overflow-wrap:anywhere}#refs{overflow:auto}footer{font-size:12px;color:#536c76;margin-top:12px}@media(max-width:600px){h1{font-size:26px}form button{padding:12px}header{font-size:12px}}</style>
+<main><header><b>REPORTS / 2025</b><span>巨潮资讯　·　10 家上市酒企　·　年度报告全文入口</span></header>
+<h1>从年报里找答案</h1><p id="note"></p>
+<form id="query"><input id="q" aria-label="输入问题" maxlength="180" required><button>检索 →</button></form>
+<div class="tags" id="tags"></div><article aria-live="polite"><small id="state"></small><div id="answer"></div></article>
+<div class="title"><h2>检索依据</h2><small>金额单位为人民币元　/　点击页码核对原文</small></div><div id="refs"></div>
+<footer>检索分数由 BM25 和 TF-IDF 余弦相似度加权计算。全景题按公司补齐同一指标，再进行计算。分数表示相关性。</footer>
+<details><summary>十道测试题 · 点击重放</summary><div id="tests"></div></details>
+<details><summary>全文检索扩展 · 加载本地生成的 fulltext.json</summary><p>选择随附或自行生成的 fulltext.json，检索年报全文中的相关段落。文件仅在本机读取。</p><input type="file" id="file" accept=".json"><div id="extra"></div></details></main>
+<script>const reports=[["贵州茅台","贵州茅台酒股份有限公司2025年年度报告","https://static.cninfo.com.cn/finalpage/2026-04-17/1225114741.PDF",6,[[168838102514.79,170899152276.34,-1.21,147693604994.14],[82320067101.68,86228146421.62,-4.53,74734071550.75],[82293107655.25,86240905977.42,-4.58,74752564425.52],[61522204989.35,92463692168.43,-33.46,66593247721.09]]],["五粮液","宜宾五粮液股份有限公司 2025 年度报告全文","https://static.cninfo.com.cn/finalpage/2026-04-30/1225273091.PDF",7,[[40528509770.23,89175178322.7,-54.55,83272067317.19],[8954257202.51,31853172533.98,-71.89,30210585269.3],[8815635943.27,31741959276.27,-72.23,30116468910.79],[29706259919.13,33939755192.78,-12.47,41742479908.23]]],["泸州老窖","泸州老窖股份有限公司 2025 年年度报告全文","https://static.cninfo.com.cn/finalpage/2026-04-29/1225240660.PDF",7,[[25731010647.32,31196248208.33,-17.52,30233301388.26],[10830713936.14,13472986476.01,-19.61,13246394700.59],[10760038787.76,13399514669.49,-19.7,13150392806.65],[7123218677.88,19181768363.65,-62.86,10648364935.46]]],["山西汾酒","山西杏花村汾酒厂股份有限公司2025年年度报告","https://static.cninfo.com.cn/finalpage/2026-04-23/1225156714.PDF",5,[[38718257657.74,36010992321.46,7.52,31928483054.02],[12246329337.25,12242884323.77,0.03,10438114410.47],[12253039162.88,12245617493.36,0.06,10444776853.2],[9013519822.15,12172323337.21,-25.95,7225083460.39]]],["洋河股份","江苏洋河酒厂股份有限公司 2025 年年度报告全文","https://static.cninfo.com.cn/finalpage/2026-04-28/1225219764.PDF",8,[[19211057613.05,28876296993.56,-33.47,33126277551.51],[2206058926.68,6673388602.12,-66.94,10015930040.27],[2134729412.3,6835235643.35,-68.77,9842844980.49],[-763040326.79,4628711237.28,-116.48,6130220867.96]]],["舍得酒业","舍得酒业股份有限公司2025年年度报告","https://static.cninfo.com.cn/finalpage/2026-03-21/1225022707.PDF",7,[[4419218512.51,5357069110.11,-17.51,7087446781.16],[223006640.32,345774519.36,-35.51,1769390348.98],[199000987.93,400507500.01,-50.31,1714508095.2],[-522995154.18,-707555488.03,26.08,714819065.15]]],["酒鬼酒","酒鬼酒股份有限公司 2025 年年度报告全文","https://static.cninfo.com.cn/finalpage/2026-04-29/1225230358.PDF",8,[[1107847647.74,1423329132.44,-22.17,2829669201.53],[-33951823.75,12493289.41,-371.76,547812758.32],[-29882686.23,6703621.72,-545.77,538361586.23],[-171519369.34,-360878525.74,52.47,51239185.45]]],["今世缘","江苏今世缘酒业股份有限公司2025年年度报告","https://static.cninfo.com.cn/finalpage/2026-04-29/1225245218.PDF",5,[[10180698281.27,11544389358.58,-11.81,10097984227.52],[2603690665.79,3411925268.61,-23.69,3136042999.78],[2595183722.14,3380091543.47,-23.22,3135563707.33],[1508158610.16,2866715490.03,-47.39,2800318233.1]]],["水井坊","四川水井坊股份有限公司2025年年度报告","https://static.cninfo.com.cn/finalpage/2026-04-30/1225259544.PDF",6,[[3037761624.63,5216763719.24,-41.77,4953197719.21],[405888019.7,1341028977.4,-69.73,1268797401.98],[394766183.75,1311262795.25,-69.89,1224702362.65],[-624309026.73,743618792.21,-183.96,1733617733.64]]],["口子窖","安徽口子酒业股份有限公司2025年年度报告","https://static.cninfo.com.cn/finalpage/2026-04-23/1225145285.PDF",6,[[3990595921.88,6014705362.71,-33.65,5961904835.83],[673327111.62,1655274754.95,-59.32,1721256266.92],[655863872.24,1610182325.61,-59.27,1697644288.48],[-216175036.25,1459249272.06,-114.81,910679595.14]]]];
+const metrics=['营业收入','归母净利润','扣非归母净利润','经营现金流净额'];
+const aliases=[/营收|营业收入|营业额|收入规模/,/归母净利润|归母利润|归属.*股东.*净利润|净利|盈亏|亏损|赚了/,/扣非|扣除非经常性/,/经营.*现金|现金流|现金净额/];
+const chunks=reports.flatMap(([name,title,url,page,rows],i)=>rows.flatMap((r,j)=>r?[{id:'C'+String(i+1).padStart(2,'0')+'-'+(j+1),company:i,m:j,name,url:url+'#page='+page,page,chapter:'第二节 · 主要会计数据和财务指标',v:r,text:name+' '+metrics[j]+' 2025年 '+r[0]+'元 2024年 '+r[1]+'元 同比 '+r[2]+'% 2023年 '+r[3]+'元'}]:[]));
+function terms(s){
+ const clean=s.replace(/\s/g,'');let out=clean.match(/[0-9]+|[\u4e00-\u9fff]/g)||[];
+ return out.concat((clean.match(/[\u4e00-\u9fff]+/g)||[]).flatMap(x=>Array.from(x.slice(1),(_,i)=>x.slice(i,i+2))))}
+function makeIndex(rows){
+ let df=new Map(),N=rows.length,avg=0;
+ let docs=rows.map(row=>{let v=new Map(),t=terms(row.text);avg+=t.length;
+ for(let w of t)v.set(w,(v.get(w)||0)+1);
+ for(let w of v.keys())df.set(w,(df.get(w)||0)+1);
+ return {row,v,L:t.length}});
+ avg/=N;
+ const idf=w=>Math.log(1+(N-(df.get(w)||0)+.5)/((df.get(w)||0)+.5));
+ const norm=v=>Math.sqrt(Array.from(v).reduce((s,[w,n])=>s+((1+Math.log(n))*idf(w))**2,0))||1;
+ for(let d of docs)d.len=norm(d.v);
+ return q=>{
+ let query=new Map();for(let w of terms(q))if(df.has(w))query.set(w,(query.get(w)||0)+1);
+ let qn=norm(query);
+ let scored=docs.map(d=>{let bm=0,dot=0;
+ for(let [w,n] of query){let f=d.v.get(w)||0;if(!f)continue;
+ bm+=idf(w)*f*2.2/(f+1.2*(.25+.75*d.L/avg));
+ dot+=idf(w)**2*(1+Math.log(n))*(1+Math.log(f))}
+ return {row:d.row,bm,cos:dot/(d.len*qn)}});
+ let max=scored.reduce((x,y)=>Math.max(x,y.bm),.00001);
+ return scored.map(s=>({...s,score:.55*s.bm/max+.45*s.cos})).sort((a,b)=>b.score-a.score)
+ }}
+const search=makeIndex(chunks);
+const fmt=x=>x.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function ask(q){
+ let m=aliases[2].test(q)?2:aliases[3].test(q)?3:aliases[1].test(q)?1:aliases[0].test(q)?0:-1;
+ const company=reports.map(([n],i)=>q.includes(n)?i:-1).filter(i=>i>=0);
+ const all=/十家|10家|各家|全体|全部|样本|哪[几些一]?家|所有/.test(q);
+ let dim=/同比|增速|增幅|降幅/.test(q)?2:q.includes('2023')?3:q.includes('2024')?1:0;
+ let hits=search(q+' '+(metrics[m]||'')).filter(h=>!company.length||company.includes(h.row.company));
+ const fail=reason=>({answer:reason,refs:hits.slice(0,3),ok:false});
+ if(m<0||/原因|为何|为什么|明年|毛利率|利润率|202[0-2]|202[6-9]|季度|半年|分红|负债率|预测|成本|研发|占比/.test(q))return fail('现有表格无法直接回答。以下仅为相关线索，请查阅原文。');
+ if(!company.length&&!all)return fail('请写出公司简称，或用“十家”指定全样本。');
+ if(dim===2&&/2023|2024/.test(q)&&!q.includes('2025'))return fail('内置同比列对应 2025 年较 2024 年。');
+ let refs=hits.filter(h=>h.row.m===m);
+ let expected=company.length||reports.length;
+ if(refs.length!==expected)return fail('所选范围缺少部分表格行，无法完整比较。');
+ const val=h=>h.row.v[dim],show=h=>h.row.name+' '+fmt(val(h))+(dim===2?'%':' 元');
+ const prefix=(dim===2?'2025 年同比':(['2025','2024','','2023'][dim]+' 年'))+' · '+metrics[m]+'　';
+ let answer;
+ if(/总计|合计|加总/.test(q)){
+ if(dim===2)return fail('同比百分比不可相加。');
+ answer=fmt(refs.reduce((s,r)=>s+Math.round(val(r)*100),0)/100)+' 元';
+ }else if(/为负|小于零|负值|亏损/.test(q))answer=refs.filter(h=>val(h)<0).map(show).join('，')||'无负值';
+ else if(/增长的|为正|正增长|同比上升/.test(q))answer=refs.filter(h=>val(h)>0).map(show).join('，')||'无正值';
+ else if(/最低|最小|最少|降幅最大/.test(q))answer=show(refs.reduce((a,b)=>val(a)<val(b)?a:b));
+ else if(/最高|最大|最多|第一|领先|更高/.test(q))answer=show(refs.reduce((a,b)=>val(a)>val(b)?a:b));
+ else if(/差额|相差/.test(q)&&refs.length===2)answer=fmt(Math.abs(val(refs[0])-val(refs[1])))+(dim===2?' 个百分点':' 元');
+ else answer=refs.sort((a,b)=>val(b)-val(a)).map(show).join('，');
+ return {answer:prefix+answer,refs,ok:true}
+}
+const questions=['贵州茅台2025年营业收入是多少？','五粮液2025年归母净利润是多少？','酒鬼酒2025年净利润是多少？','山西汾酒2024年营收是多少？','今世缘2025年扣非净利润是多少？','舍得酒业2025年经营现金流净额是多少？','十家中哪家营收同比正增长？','十家中哪些公司经营现金流净额为负？','十家2025年营收合计多少？','五粮液2025年营业收入为什么下降？'];
+const $=id=>document.getElementById(id);let full=null;
+$('note').textContent='内置 '+chunks.length+' 行主要会计数据，涵盖 2023—2025 年。支持营收、归母净利润、扣非归母净利润和经营现金流。';
+function draw(question){
+ $('q').value=question;const {answer,refs,ok}=ask(question);
+ $('state').textContent=(ok?'表格问答':'证据不足')+'　/　'+refs.length+' 条依据';
+ $('answer').textContent=answer;
+ let table=document.createElement('table'),h=table.createTHead().insertRow();
+ for(let name of ['公司与指标','2025 年','2024 年','同比','2023 年','原文','得分']){let th=document.createElement('th');th.textContent=name;h.append(th)}
+ let body=table.createTBody();
+ for(let {row:r,score} of refs){
+ let tr=body.insertRow(),cell=tr.insertCell();cell.textContent=r.name+' · '+metrics[r.m];let sub=document.createElement('small');sub.textContent=r.id+'  '+r.chapter;cell.append(sub);
+ r.v.forEach((x,i)=>{let td=tr.insertCell();td.textContent=fmt(x)+(i===2?'%':'');if(x<0)td.style.color='#a53b25'});
+ let link=document.createElement('a');link.href=r.url;link.target='_blank';link.rel='noopener';link.textContent='第 '+r.page+' 页';tr.insertCell().append(link);tr.insertCell().textContent=score.toFixed(3)}
+ $('refs').replaceChildren(table);
+ if(full){let scope=reports.filter(a=>question.includes(a[0])).map(a=>a[0]);let rows=full(question).filter(s=>s.score>0&&(!scope.length||scope.includes(s.row.name))).slice(0,4);$('extra').textContent=rows.map(s=>s.row.name+' · '+s.row.chapter+' · 第'+s.row.page+'页\n'+s.row.text).join('\n\n')}
+}
+$('file').onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text());full=makeIndex(data);draw($('q').value)}catch(err){$('extra').textContent='加载失败，请选择脚本生成的文件。'}};
+$('query').onsubmit=e=>{e.preventDefault();draw($('q').value.trim())};
+function addButton(where,txt,n){let btn=document.createElement('button');btn.textContent=txt;btn.onclick=()=>{draw(questions[n]);window.scrollTo(0,0)};$(where).append(btn)}
+;[['茅台营收',0],['酒鬼酒盈亏',2],['十家谁增长',6],['现金流为负',7],['合计营收',8],['解释题边界',9]].forEach(([name,i])=>addButton('tags',name,i))
+questions.forEach((q,i)=>addButton('tests',(i+1)+'. '+q,i));
+draw(questions[6])
+</script></html>
